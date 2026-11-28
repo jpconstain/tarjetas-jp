@@ -55,6 +55,14 @@
   .s i{font-style:normal;font-size:19px}
   .s b{display:block;font-size:13.5px;margin-top:6px}
   .s small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+  .cs{background:linear-gradient(150deg,#0a3a8a,#0a63ff);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+  .cs::after{content:"★";position:absolute;right:-6px;top:-18px;font-size:110px;color:#ffffff14;line-height:1}
+  .cs h3{font:800 19px/1.2 var(--sans);position:relative}
+  .cs p{font-size:13px;color:#e6eeff;margin-top:6px;line-height:1.5;position:relative}
+  .cs ul{list-style:none;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+  .cs li{background:#ffffff1a;border:1px solid #ffffff2a;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:600;line-height:1.3}
+  .cs .note{font-size:11px;color:#cfe0ff;margin-top:12px}
+  .csbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;background:#fff;color:#002863;border-radius:10px;padding:12px;font:800 14px var(--sans);text-decoration:none;position:relative}
   .hire{background:linear-gradient(150deg,#0e2550,#0b1c3f);border:1px solid #3d8bff55;border-radius:14px;padding:16px}
   .hire h3{font:800 18px var(--sans)}
   .hire p{font-size:13px;color:#cfd9e3;margin-top:6px;line-height:1.5}
@@ -132,6 +140,12 @@
 
     <div class="section"><div class="h" data-t="hSvc"></div><div class="svc" id="svc"></div></div>
 
+    <div class="section"><div class="h" data-t="hCs"></div>
+      <div class="cs"><h3 data-t="csT"></h3><p data-t="csP"></p><ul id="csl"></ul>
+        <a class="csbtn" id="csBtn" target="_blank" rel="noopener"><span data-t="csB"></span></a>
+        <div class="note" data-t="csN"></div></div>
+    </div>
+
     <div class="section"><div class="h" data-t="hHire"></div>
       <div class="hire"><h3 data-t="hireT"></h3><p data-t="hireP"></p><ul id="req"></ul>
         <a class="apply" id="applyBtn" target="_blank" rel="noopener"><span data-t="apply"></span> →</a></div>
@@ -172,6 +186,7 @@ const T = {
     req:["Valid driver's license and clean driving record","21+ years old","Able to pass background check and drug test","Reliable, punctual and customer-friendly"],
     apply:"Apply on WhatsApp",applyMsg:"Hi, I'm interested in a delivery driver position at Navix.",
     hVal:"How we work",vals:["Safety","On-time delivery","Every stop counts","Teamwork","Respect for customers"],
+    hCs:"Customer service",csT:"We strive for excellent service",csP:"Every stop matters. Our team is committed to delivering on time, handling every package with care and treating every customer with respect.",csl:["🕒 On-time delivery","📦 Careful handling","🤝 Friendly, professional drivers","⚡ Fast issue resolution"],csB:"Contact customer service",csN:"For package tracking, please use your tracking number on the carrier's website.",csMsg:"Hi Navix, I have a question about a delivery.",
     legal:"Navix, Inc. is an independent business that provides pickup and delivery services under contract. Navix is not FedEx; FedEx® is a registered trademark of FedEx Corporation.",
     foot:"Sanford, Florida",qrTitle:"Scan to connect",qrSub:"Point your camera at the code to open this page.",copy:"Copy",close:"Close",
     copied:"Copied",noshare:"Link copied to share",vSub:"This preview can't download files. Copy the details or open the page at navix.juanpabloconstain.com.",
@@ -184,6 +199,7 @@ const T = {
     req:["Licencia de conducir vigente y buen historial de manejo","Mayor de 21 años","Aprobar verificación de antecedentes y prueba de drogas","Responsable, puntual y con buen trato al cliente"],
     apply:"Aplicar por WhatsApp",applyMsg:"Hola, me interesa una posición de conductor de reparto en Navix.",
     hVal:"Cómo trabajamos",vals:["Seguridad","Entregas a tiempo","Cada parada cuenta","Trabajo en equipo","Respeto al cliente"],
+    hCs:"Servicio al cliente",csT:"Nos esforzamos por un servicio excelente",csP:"Cada parada cuenta. Nuestro equipo está comprometido con entregar a tiempo, manejar cada paquete con cuidado y tratar a cada cliente con respeto.",csl:["🕒 Entregas a tiempo","📦 Manejo cuidadoso","🤝 Conductores amables y profesionales","⚡ Solución rápida de inconvenientes"],csB:"Contactar servicio al cliente",csN:"Para rastrear un paquete, usa tu número de guía en la página web de la transportadora.",csMsg:"Hola Navix, tengo una pregunta sobre una entrega.",
     legal:"Navix, Inc. es una empresa independiente que presta servicios de recogida y entrega por contrato. Navix no es FedEx; FedEx® es una marca registrada de FedEx Corporation.",
     foot:"Sanford, Florida",qrTitle:"Escanea para conectar",qrSub:"Apunta la cámara al código para abrir esta página.",copy:"Copiar",close:"Cerrar",
     copied:"Copiado",noshare:"Link copiado para compartir",vSub:"Esta vista previa no permite descargar archivos. Copia los datos o abre la página desde navix.juanpabloconstain.com.",
@@ -198,6 +214,7 @@ function render(){const t=T[lang];document.documentElement.lang=lang;
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
   $("svc").innerHTML=t.svc.map(s=>`<div class="s"><i>${s[0]}</i><b>${s[1]}</b><small>${s[2]}</small></div>`).join("");
   $("req").innerHTML=t.req.map(r=>`<li>${r}</li>`).join("");
+  $("csl").innerHTML=t.csl.map(r=>`<li>${r}</li>`).join("");$("csBtn").href="https://wa.me/"+CARD.whatsapp+"?text="+encodeURIComponent(t.csMsg);
   $("vals").innerHTML=t.vals.map(v=>`<span class="chip">${v}</span>`).join("");
   $("waBtn").href="https://wa.me/"+CARD.whatsapp+"?text="+encodeURIComponent(t.waMsg);
   $("applyBtn").href="https://wa.me/"+CARD.whatsapp+"?text="+encodeURIComponent(t.applyMsg);}
