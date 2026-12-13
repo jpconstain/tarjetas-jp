@@ -85,6 +85,7 @@
 
 
 
+
 <style id="xc-css">
 .xc-btn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 18px 0;width:calc(100% - 36px);padding:14px;border-radius:12px;border:1.5px dashed var(--xc-a);background:transparent;color:var(--xc-fg);font:700 14.5px Inter,system-ui,sans-serif;cursor:pointer}
 .xc-btn svg{width:20px;height:20px;color:var(--xc-a)}
@@ -267,6 +268,8 @@ render();
 
 
 
+
+
 <!-- Contact exchange -->
 <form name="exchange" netlify netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><input name="phone"><input name="company"><input name="note"><input name="consent"><input name="card"><input name="business"><input name="owner"><input name="card_url"><input name="lang"><input name="bot-field"></form>
 <div class="xc-m" id="xcM"><div class="xc-s" id="xcS">
@@ -292,7 +295,7 @@ render();
 
 <script id="xc-js">
 (function(){
-var CFG={"tag": "card-hub", "biz": "Juan Pablo Constain (Hub)", "accent": "#f2f2f5", "ink": "#0c0c0f", "light": false}, HOOK="";
+var CFG={"tag": "card-hub", "biz": "Juan Pablo Constain (Hub)", "accent": "#f2f2f5", "ink": "#0c0c0f", "light": false}, HOOK="https://services.leadconnectorhq.com/hooks/TkDT1DSF3VfqEwI0lJwY/webhook-trigger/4517f310-94a8-4cdc-834b-d9bfd7d77fbe";
 var $=function(i){return document.getElementById(i)};
 var root=document.documentElement;
 root.style.setProperty('--xc-a',CFG.accent);root.style.setProperty('--xc-ink',CFG.ink);root.style.setProperty('--xc-fg',CFG.light?'#14141a':'#fff');
