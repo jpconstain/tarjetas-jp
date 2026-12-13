@@ -112,6 +112,37 @@
 .jpnav a.on{background:#fff;color:#111;border-color:#fff}
 .jpnav a.home{padding:8px 10px}
 </style>
+
+
+
+<style id="xc-css">
+.xc-btn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 18px 0;width:calc(100% - 36px);padding:14px;border-radius:12px;border:1.5px dashed var(--xc-a);background:transparent;color:var(--xc-fg);font:700 14.5px Inter,system-ui,sans-serif;cursor:pointer}
+.xc-btn svg{width:20px;height:20px;color:var(--xc-a)}
+.xc-btn:active{transform:scale(.98)}
+.xc-m{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:9999;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.xc-m.on{display:flex}
+.xc-s{background:#fff;color:#14141a;width:100%;max-width:440px;border-radius:20px 20px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif;max-height:92vh;overflow:auto;animation:xcUp .25s ease}
+@keyframes xcUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.xc-s h3{margin:0 0 4px;font-size:19px;font-weight:800}
+.xc-s p.xc-sub{margin:0 0 16px;font-size:13.5px;color:#5b5b66;line-height:1.45}
+.xc-s label{display:block;font-size:12px;font-weight:700;color:#3a3a44;margin:10px 0 5px}
+.xc-s input,.xc-s textarea{width:100%;box-sizing:border-box;border:1px solid #d9d9e0;border-radius:10px;padding:12px;font:15px Inter,system-ui,sans-serif;color:#14141a;background:#fafafb;outline:none}
+.xc-s input:focus,.xc-s textarea:focus{border-color:var(--xc-a);background:#fff}
+.xc-s textarea{min-height:64px;resize:vertical}
+.xc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xc-ck{display:flex!important;gap:9px;align-items:flex-start;font-weight:500!important;color:#5b5b66!important;line-height:1.4;margin-top:14px!important}
+.xc-ck input{width:18px;height:18px;flex:none;margin:1px 0 0;accent-color:var(--xc-a)}
+.xc-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.xc-b{display:flex;gap:10px;margin-top:18px}
+.xc-b button{flex:1;padding:14px;border-radius:12px;border:0;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
+.xc-go{background:var(--xc-a);color:var(--xc-ink)}
+.xc-go[disabled]{opacity:.6}
+.xc-x{background:#ededf2;color:#14141a;flex:.5!important}
+.xc-err{color:#c0262d;font-size:13px;margin-top:10px;display:none}
+.xc-ok{text-align:center;padding:10px 0 4px}
+.xc-ok .xc-ic{width:58px;height:58px;border-radius:50%;background:var(--xc-a);color:var(--xc-ink);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.xc-ok .xc-ic svg{width:28px;height:28px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -168,6 +199,7 @@
       <a class="act" id="mailBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>E-mail</a>
       <button class="act" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span data-t="share"></span></button>
     </div>
+    <button class="xc-btn" id="xcBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M8 21H3v-5"/><path d="M3 21l7-7"/></svg><span id="xcBtnTxt"></span></button>
     <div class="ctas">
       <a class="cta" id="searchBtn" target="_blank" rel="noopener"><span data-t="c1a" style="font:700 12.5px var(--sans);color:var(--ink);margin:0"></span><span data-t="c1b"></span></a>
       <a class="cta" id="valBtn" target="_blank" rel="noopener"><span data-t="c2a" style="font:700 12.5px var(--sans);color:var(--ink);margin:0"></span><span data-t="c2b"></span></a>
@@ -336,6 +368,82 @@ $("modal").onclick=e=>{ if(e.target.id==="modal") $("modal").classList.remove("o
 $("copyBtn").onclick=()=>copy(pageUrl(),T[lang].copied);
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{ lang=b.dataset.l; try{localStorage.setItem("crgLang",lang)}catch(e){} render(); });
 init();
+</script>
+
+
+
+
+
+<!-- Contact exchange -->
+<form name="exchange" netlify netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><input name="phone"><input name="company"><input name="note"><input name="consent"><input name="card"><input name="business"><input name="owner"><input name="card_url"><input name="lang"><input name="bot-field"></form>
+<div class="xc-m" id="xcM"><div class="xc-s" id="xcS">
+  <div id="xcForm">
+    <h3 id="xcH"></h3><p class="xc-sub" id="xcSub"></p>
+    <input class="xc-hp" id="xcHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="xcName" id="xcLName"></label><input id="xcName" autocomplete="name" required>
+    <label for="xcEmail" id="xcLEmail"></label><input id="xcEmail" type="email" autocomplete="email" inputmode="email" required>
+    <div class="xc-row"><div><label for="xcPhone" id="xcLPhone"></label><input id="xcPhone" type="tel" autocomplete="tel" inputmode="tel"></div>
+    <div><label for="xcCo" id="xcLCo"></label><input id="xcCo" autocomplete="organization"></div></div>
+    <label for="xcNote" id="xcLNote"></label><textarea id="xcNote"></textarea>
+    <label class="xc-ck"><input type="checkbox" id="xcCk"><span id="xcLCk"></span></label>
+    <div class="xc-err" id="xcErr"></div>
+    <div class="xc-b"><button class="xc-x" id="xcX" type="button"></button><button class="xc-go" id="xcGo" type="button"></button></div>
+  </div>
+  <div class="xc-ok" id="xcOk" style="display:none">
+    <div class="xc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <h3 id="xcOkH"></h3><p class="xc-sub" id="xcOkP"></p>
+    <div class="xc-b"><button class="xc-x" id="xcX2" type="button"></button><button class="xc-go" id="xcSave" type="button"></button></div>
+  </div>
+</div></div>
+<!-- /xc -->
+
+<script id="xc-js">
+(function(){
+var CFG={"tag": "card-realty", "biz": "Constain Realty Group", "accent": "#b08d57", "ink": "#ffffff", "light": true}, HOOK="";
+var $=function(i){return document.getElementById(i)};
+var root=document.documentElement;
+root.style.setProperty('--xc-a',CFG.accent);root.style.setProperty('--xc-ink',CFG.ink);root.style.setProperty('--xc-fg',CFG.light?'#14141a':'#fff');
+function L(){try{return (typeof lang!=='undefined'&&lang)||root.lang||'es'}catch(e){return 'es'}}
+function owner(){try{return CARD.first||'Juan Pablo'}catch(e){return 'Juan Pablo'}}
+function ownerFull(){try{return CARD.first+' '+CARD.last}catch(e){return 'Juan Pablo Constain'}}
+var TX={
+ es:function(n){return{btn:"Compárteme tu contacto",h:"Intercambiemos contactos",sub:"Déjame tus datos y te llega por email mi tarjeta y mi contacto para guardar. "+n+" te escribirá pronto.",name:"Nombre completo *",email:"Email *",phone:"Teléfono / WhatsApp",co:"Empresa",note:"¿Dónde nos conocimos? / ¿En qué te puedo ayudar?",ck:"Acepto que "+n+" me contacte por email, llamada, WhatsApp o SMS. Puedo darme de baja en cualquier momento.",go:"Enviar",x:"Cancelar",sending:"Enviando…",errReq:"Escribe tu nombre y un email válido.",errNet:"No se pudo enviar. Intenta de nuevo o escríbeme por WhatsApp.",okH:"¡Gracias! Ya tengo tu contacto",okP:"Revisa tu email: te envié mi tarjeta. Guarda también mi contacto en tu teléfono.",save:"Guardar contacto",close:"Cerrar"}},
+ en:function(n){return{btn:"Share your contact with me",h:"Let's exchange contacts",sub:"Leave your details and you'll get my card and contact by email. "+n+" will follow up soon.",name:"Full name *",email:"Email *",phone:"Phone / WhatsApp",co:"Company",note:"Where did we meet? / How can I help?",ck:"I agree that "+n+" may contact me by email, phone, WhatsApp or SMS. I can opt out at any time.",go:"Send",x:"Cancel",sending:"Sending…",errReq:"Please enter your name and a valid email.",errNet:"Couldn't send. Please try again or message me on WhatsApp.",okH:"Thanks! I've got your contact",okP:"Check your email: I sent you my card. Save my contact on your phone too.",save:"Save contact",close:"Close"}}
+};
+function t(){return (TX[L()]||TX.es)(owner())}
+function paint(){var s=t();
+ var m={xcBtnTxt:'btn',xcH:'h',xcSub:'sub',xcLName:'name',xcLEmail:'email',xcLPhone:'phone',xcLCo:'co',xcLNote:'note',xcLCk:'ck',xcX:'x',xcOkH:'okH',xcOkP:'okP',xcSave:'save',xcX2:'close'};
+ for(var k in m){var el=$(k);if(el)el.textContent=s[m[k]];}
+ var g=$('xcGo');if(g&&!g.disabled)g.textContent=s.go;}
+paint();
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-l],.lang button,.lang'))setTimeout(paint,30)},true);
+function open(){$('xcForm').style.display='';$('xcOk').style.display='none';$('xcErr').style.display='none';$('xcM').classList.add('on');setTimeout(function(){try{$('xcName').focus()}catch(e){}},250)}
+function close(){$('xcM').classList.remove('on')}
+$('xcBtn').onclick=open;$('xcX').onclick=close;$('xcX2').onclick=close;
+$('xcM').addEventListener('click',function(e){if(e.target.id==='xcM')close()});
+$('xcSave').onclick=function(){close();var b=$('saveBtn');if(b)b.click();};
+function err(m){var e=$('xcErr');e.textContent=m;e.style.display='block'}
+$('xcGo').onclick=function(){
+ var s=t(),name=$('xcName').value.trim(),email=$('xcEmail').value.trim();
+ if($('xcHp').value){close();return;}
+ if(name.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err(s.errReq);return;}
+ var parts=name.split(/\s+/);
+ var d={name:name,first_name:parts[0],last_name:parts.slice(1).join(' '),email:email,phone:$('xcPhone').value.trim(),company:$('xcCo').value.trim(),note:$('xcNote').value.trim(),consent:$('xcCk').checked?'yes':'no',card:CFG.tag,business:CFG.biz,owner:ownerFull(),card_url:location.origin+location.pathname,vcard_url:location.origin+location.pathname.replace(/[^\/]*$/,'')+'contact.vcf',lang:L(),source:'Digital Card Exchange',submitted_at:new Date().toISOString()};
+ var g=$('xcGo');g.disabled=true;g.textContent=s.sending;
+ var jobs=[];
+ // 1) Netlify Forms (backup + email notification)
+ var nf=new URLSearchParams();nf.append('form-name','exchange');['name','email','phone','company','note','consent','card','business','owner','card_url','lang'].forEach(function(k){nf.append(k,d[k])});
+ jobs.push(fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:nf.toString()}).then(function(r){if(!r.ok)throw 0;return true}));
+ // 2) GHL inbound webhook (Mohahub) -> CRM + email to visitor
+ if(HOOK){var gp=new URLSearchParams();for(var k in d)gp.append(k,d[k]);
+  jobs.push(fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:gp.toString()}).then(function(){return true}));}
+ Promise.allSettled(jobs).then(function(rs){
+  g.disabled=false;g.textContent=s.go;
+  if(rs.some(function(r){return r.status==='fulfilled'})){$('xcForm').style.display='none';$('xcOk').style.display='';['xcName','xcEmail','xcPhone','xcCo','xcNote'].forEach(function(i){$(i).value=''});$('xcCk').checked=false;}
+  else err(s.errNet);
+ });
+};
+})();
 </script>
 </body>
 </html>
